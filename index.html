@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Imersão e Treinamento Intensivo DP — Lacerda &amp; Lacerda Contadores</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#141414',
+              darker: '#0B0B0B',
+              gold: '#C5A059',
+              goldLight: '#DFC384',
+              goldDark: '#9A7B3E',
+              cream: '#F8F6F1',
+              surface: '#FFFFFF'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F4F2ED;
+      color: #1F2937;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .nav-link.active {
+      background-color: rgba(197, 160, 89, 0.16);
+      color: #DFC384;
+      border-left: 3px solid #C5A059;
+    }
+    .check-item input:checked + span,
+    .check-item input:checked + div .item-title {
+      text-decoration: line-through;
+      color: #9CA3AF;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #141414 0%, #262118 100%);
+    }
+    code {
+      background: #EDF2F7;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 0.84em;
+      color: #141414;
+    }
+    /* Regras limpas para Impressão / Exportação em PDF */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      #sidebar, #mobile-header, #mobile-overlay, .no-print {
+        display: none !important;
+      }
+      #main-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+      }
+      #content-area {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .print-header {
+        display: flex !important;
+      }
+      section, .day-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #E5E7EB !important;
+        margin-bottom: 16px !important;
+      }
+    }
+    .print-header {
+      display: none;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Cabeçalho Mobile -->
+  <header id="mobile-header" class="lg:hidden fixed top-0 left-0 right-0 h-16 bg-brand-dark text-white z-40 flex items-center justify-between px-4 border-b border-brand-gold/30 shadow-md">
+    <div class="flex items-center gap-3">
+      <div class="bg-white rounded p-1 h-10 w-10 flex items-center justify-center overflow-hidden shrink-0">
+        <img src="logo novo.png" alt="Lacerda & Lacerda" class="h-full w-full object-contain"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div style="display:none" class="w-full h-full items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-8 h-8">
+            <path d="M18 28 V14 H76" fill="none" stroke="#C5A059" stroke-width="5"/>
+            <path d="M82 32 V86 H24" fill="none" stroke="#C5A059" stroke-width="5"/>
+            <text x="27" y="64" font-family="Playfair Display, serif" font-weight="700" font-size="48" fill="#111111">L</text>
+            <text x="45" y="76" font-family="Playfair Display, serif" font-weight="700" font-size="48" fill="#C5A059">L</text>
+          </svg>
+        </div>
+      </div>
+      <div class="leading-tight">
+        <p class="font-serif text-sm font-semibold text-white">Lacerda &amp; Lacerda</p>
+        <p class="text-[10px] tracking-widest uppercase text-brand-gold">Treinamento DP</p>
+      </div>
+    </div>
+    <button id="menu-toggle" type="button" aria-label="Abrir menu" class="p-2 rounded-lg text-brand-gold hover:bg-white/10 transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Overlay do menu mobile -->
+  <div id="mobile-overlay" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden"></div>
+
+  <!-- Container Principal -->
+  <div class="flex min-h-screen w-full">
+
+    <!-- Barra Lateral (Sidebar) -->
+    <aside id="sidebar"
+           class="fixed lg:sticky top-0 left-0 h-screen w-72 shrink-0 bg-brand-dark text-gray-300 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col border-r border-brand-gold/20">
+      
+      <!-- Logo Institucional -->
+      <div class="p-6 border-b border-white/10 flex flex-col items-center text-center">
+        <div class="bg-white rounded-xl p-3 w-44 h-28 flex items-center justify-center shadow-sm mb-3 overflow-hidden">
+          <img src="logo novo.png" alt="Lacerda & Lacerda Contadores" class="max-h-full max-w-full object-contain"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none" class="flex-col items-center justify-center w-full h-full">
+            <svg viewBox="0 0 120 80" class="w-16 h-12 mb-1">
+              <path d="M24 26 V10 H84" fill="none" stroke="#C5A059" stroke-width="4"/>
+              <path d="M96 28 V70 H36" fill="none" stroke="#C5A059" stroke-width="4"/>
+              <text x="34" y="54" font-family="Playfair Display, serif" font-weight="700" font-size="42" fill="#111111">L</text>
+              <text x="52" y="64" font-family="Playfair Display, serif" font-weight="700" font-size="42" fill="#C5A059">L</text>
+            </svg>
+            <span class="font-serif text-xs font-bold text-brand-dark leading-none">Lacerda &amp; Lacerda</span>
+            <span class="text-[8px] tracking-[0.2em] uppercase text-brand-goldDark mt-0.5">Contadores</span>
+          </div>
+        </div>
+        <p class="text-[11px] uppercase tracking-[0.18em] text-brand-gold font-semibold">Departamento Pessoal</p>
+        <p class="text-xs text-gray-400 mt-0.5">Guia de Imersão &amp; Intensivo</p>
+      </div>
+
+      <!-- Menu de Navegação -->
+      <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1 text-sm">
+        <a href="#introducao" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition">
+          <span class="text-brand-gold font-semibold text-xs w-5">01</span> Introdução ao DP
+        </a>
+        <a href="#salario-2027" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition">
+          <span class="text-brand-gold font-semibold text-xs w-5">02</span> Salário Mínimo 2027
+        </a>
+        <a href="#pilares" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition">
+          <span class="text-brand-gold font-semibold text-xs w-5">03</span> Os 3 Pilares do DP
+        </a>
+        <a href="#ciclo" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition">
+          <span class="text-brand-gold font-semibold text-xs w-5">04</span> Ciclo de Vida do Trabalhador
+        </a>
+        <a href="#intensivo-semana1" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition">
+          <span class="text-brand-gold font-semibold text-xs w-5">05</span> Intensivo: 1ª Semana
+        </a>
+        <a href="#trilha" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition">
+          <span class="text-brand-gold font-semibold text-xs w-5">06</span> Trilha Prática (4 Semanas)
+        </a>
+        <a href="#admissao" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition">
+          <span class="text-brand-gold font-semibold text-xs w-5">07</span> Passo a Passo da Admissão
+        </a>
+        <a href="#rescisao" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition">
+          <span class="text-brand-gold font-semibold text-xs w-5">08</span> Passo a Passo da Rescisão
+        </a>
+        <a href="#prazos-esocial" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition">
+          <span class="text-brand-gold font-semibold text-xs w-5">09</span> Prazos eSocial (MOS S-1.3)
+        </a>
+        <a href="#checklist" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition">
+          <span class="text-brand-gold font-semibold text-xs w-5">10</span> Checklist de Admissão
+        </a>
+      </nav>
+
+      <!-- Rodapé do Menu -->
+      <div class="p-4 border-t border-white/10 space-y-2">
+        <button onclick="window.print()" type="button"
+                class="w-full py-2.5 px-4 rounded-lg bg-brand-gold hover:bg-brand-goldLight text-brand-dark font-semibold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          Imprimir / Salvar PDF
+        </button>
+        <p class="text-[10px] text-center text-gray-500">Sistema Domínio &amp; eSocial • 2027</p>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <div id="main-wrapper" class="flex-1 min-w-0 pt-16 lg:pt-0">
+      <main id="content-area" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-8">
+
+        <!-- Cabeçalho Exclusivo para Impressão / PDF -->
+        <div class="print-header items-center justify-between border-b-2 border-brand-gold pb-4 mb-6">
+          <div class="flex items-center gap-4">
+            <img src="logo novo.png" alt="Lacerda & Lacerda" class="h-14 object-contain"
+                 onerror="this.style.display='none';" />
+            <div>
+              <h1 class="font-serif text-xl font-bold text-brand-dark">Lacerda &amp; Lacerda Contadores</h1>
+              <p class="text-xs uppercase tracking-widest text-brand-goldDark">Soluções Corporativas • Departamento Pessoal</p>
+            </div>
+          </div>
+          <div class="text-right text-xs text-gray-600">
+            <p class="font-semibold">Guia de Imersão &amp; Intensivo 1ª Semana</p>
+            <p>Sistema Domínio &amp; eSocial (MOS S-1.3)</p>
+          </div>
+        </div>
+
+        <!-- Hero Banner -->
+        <section class="gold-gradient text-white rounded-2xl p-6 sm:p-10 shadow-lg border border-brand-gold/30">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-gold/20 text-brand-goldLight text-xs font-semibold uppercase tracking-wider mb-4 border border-brand-gold/30">
+            Treinamento Oficial • Do Zero ao Domínio
+          </span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight text-white mb-3">
+            Guia de Imersão no Departamento Pessoal
+          </h1>
+          <p class="text-gray-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            O mapa definitivo sobre <strong class="text-brand-goldLight">Legislação Trabalhista</strong>, <strong class="text-brand-goldLight">Sistema Domínio</strong> e <strong class="text-brand-goldLight">eSocial</strong>. Agora com o <strong class="text-brand-goldLight">Treinamento Intensivo da 1ª Semana</strong> integrado dia a dia.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3 text-xs">
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 text-gray-200 border border-white/10">⚡ Intensivo: 11/01 a 15/01/2027</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 text-gray-200 border border-white/10">📅 Trilha Prática de 4 Semanas</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 text-gray-200 border border-white/10">💻 Sistema Domínio &amp; eSocial MOS S-1.3</span>
+          </div>
+        </section>
+
+        <!-- 01. Introdução ao DP (RH vs. DP) -->
+        <section id="introducao" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 scroll-mt-20">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Módulo 01</span>
+            <span class="h-px flex-1 bg-brand-gold/30"></span>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-brand-dark mb-4">Boas-vindas ao DP: Separando os Mundos (RH vs. DP)</h2>
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+            Muita gente confunde as duas áreas, mas a diferença é simples. Aqui no escritório de contabilidade, o Departamento Pessoal atua como o braço direito de várias empresas clientes ao mesmo tempo, garantindo o respeito aos direitos do trabalhador e a conformidade 100% em dia com a lei e o governo.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-xl border border-gray-200 bg-gray-50 p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-gray-800 text-base">Lado A: Recursos Humanos (RH)</h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-200 text-gray-700">Pessoas</span>
+              </div>
+              <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-3">Foco: Cuidado com as pessoas</p>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li class="flex items-start gap-2"><span class="text-gray-400">•</span> Clima organizacional e cultura</li>
+                <li class="flex items-start gap-2"><span class="text-gray-400">•</span> Recrutamento, entrevistas e seleção</li>
+                <li class="flex items-start gap-2"><span class="text-gray-400">•</span> Treinamentos e desenvolvimento</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border-2 border-brand-gold bg-brand-cream p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-brand-dark text-base">Lado B: Departamento Pessoal (DP)</h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-gold text-brand-dark">Nosso Foco</span>
+              </div>
+              <p class="text-xs text-brand-goldDark uppercase tracking-wider font-semibold mb-3">Foco: Relação legal e financeira</p>
+              <ul class="space-y-2 text-sm text-gray-800 font-medium">
+                <li class="flex items-start gap-2"><span class="text-brand-goldDark">✓</span> Burocracia de admissões e rescisões</li>
+                <li class="flex items-start gap-2"><span class="text-brand-goldDark">✓</span> Aplicação rígida das leis (CLT e CCT)</li>
+                <li class="flex items-start gap-2"><span class="text-brand-goldDark">✓</span> Folha de pagamento, encargos e impostos</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02. Salário Mínimo 2027 -->
+        <section id="salario-2027" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-brand-gold/50 scroll-mt-20">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Módulo 02 • Atualização Legal 2027</span>
+              <h2 class="font-serif text-2xl font-bold text-brand-dark mt-1">Salário Mínimo Nacional 2027</h2>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-dark text-brand-goldLight">
+              Decreto nº 13.219, de 23/12/2026
+            </span>
+          </div>
+
+          <p class="text-sm text-gray-600 mb-5">
+            Atenção aos parâmetros atualizados para o ano-calendário de <strong>2027</strong>. Ao conferir admissões, folhas de pagamento e guias no Sistema Domínio, utilize sempre o novo piso nacional:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+            <div class="rounded-xl bg-brand-dark text-white p-4 border border-brand-gold/30">
+              <p class="text-[11px] uppercase tracking-wider text-brand-goldLight font-semibold">Valor Mensal</p>
+              <p class="text-2xl font-bold mt-1">R$ 1.743,00</p>
+              <p class="text-[11px] text-gray-400 mt-1">A partir de 01/01/2027</p>
+            </div>
+            <div class="rounded-xl bg-brand-cream p-4 border border-brand-gold/30">
+              <p class="text-[11px] uppercase tracking-wider text-brand-goldDark font-semibold">Valor Diário</p>
+              <p class="text-2xl font-bold text-brand-dark mt-1">R$ 58,10</p>
+              <p class="text-[11px] text-gray-600 mt-1">Base 30 dias/mês</p>
+            </div>
+            <div class="rounded-xl bg-brand-cream p-4 border border-brand-gold/30">
+              <p class="text-[11px] uppercase tracking-wider text-brand-goldDark font-semibold">Valor Hora (210h)</p>
+              <p class="text-2xl font-bold text-brand-dark mt-1">R$ 8,30</p>
+              <p class="text-[11px] text-gray-600 mt-1">Vigência: 01/01/2027</p>
+            </div>
+            <div class="rounded-xl bg-brand-cream p-4 border border-brand-gold/30">
+              <p class="text-[11px] uppercase tracking-wider text-brand-goldDark font-semibold">Valor Hora (200h)</p>
+              <p class="text-2xl font-bold text-brand-dark mt-1">R$ 8,72</p>
+              <p class="text-[11px] text-gray-600 mt-1">A partir de 16/12/2027</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-gray-50 border border-gray-200 p-4 text-xs sm:text-sm text-gray-700 mb-5">
+            <p class="font-semibold text-brand-dark mb-1">Reflexos práticos no escritório (INSS / Contribuições):</p>
+            <div class="flex flex-wrap gap-x-6 gap-y-1 mt-1">
+              <span>• <strong>MEI (5%):</strong> R$ 87,15</span>
+              <span>• <strong>Plano Simplificado (11%):</strong> R$ 191,73</span>
+              <span>• <strong>Contribuinte Individual / Facultativo (20%):</strong> R$ 348,60</span>
+            </div>
+          </div>
+
+          <!-- Piso Regional e Convenções Coletivas (CCT) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <div class="rounded-xl border border-brand-gold/40 bg-brand-cream/60 p-4">
+              <h3 class="font-bold text-brand-dark text-sm mb-2 flex items-center gap-2">
+                <span class="text-brand-goldDark">📍</span> Pisos Regionais (por Estado)
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                <strong>Empregados domésticos, enfermeiros e diversas outras categorias</strong> têm como base o <strong>piso regional</strong>. Temos que nos atentar sempre às atualizações de piso regional (de cada estado) e verificar em qual faixa/categoria o empregado se enquadra antes de cadastrar ou reajustar o salário no Sistema Domínio.
+              </p>
+            </div>
+            <div class="rounded-xl border border-brand-gold/40 bg-brand-cream/60 p-4">
+              <h3 class="font-bold text-brand-dark text-sm mb-2 flex items-center gap-2">
+                <span class="text-brand-goldDark">⚖️</span> Convenções Coletivas (CCT) &amp; Hierarquia
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                As <strong>Convenções Coletivas de Trabalho (CCT)</strong> são elaboradas pelos <strong>sindicatos das categorias</strong> (patronal e laboral). A convenção possui hierarquia e, muitas vezes, <strong>se sobressai à regra da CLT quando for mais vantajosa para o empregado</strong> (como pisos maiores, adicionais superiores, auxílios e estabilidade).
+              </p>
+            </div>
+          </div>
+
+          <!-- Fontes Oficiais de Pesquisa -->
+          <div class="rounded-xl bg-brand-dark text-gray-200 p-4 border border-brand-gold/30">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-goldLight mb-3">
+              🔎 Fontes Oficiais de Pesquisa para o DP
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+              <a href="https://www.planalto.gov.br" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition">
+                <span class="text-brand-gold">↗</span>
+                <span><strong>Planalto</strong> (Legislação / CLT / Decretos)</span>
+              </a>
+              <a href="https://www.gov.br/esocial/" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition">
+                <span class="text-brand-gold">↗</span>
+                <span><strong>Portal eSocial</strong> (MOS &amp; Notas Técnicas)</span>
+              </a>
+              <a href="https://www3.mte.gov.br/sistemas/mediador/" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition">
+                <span class="text-brand-gold">↗</span>
+                <span><strong>Sites dos Sindicatos</strong> / Mediador MTE</span>
+              </a>
+              <a href="https://www.trabalho.pr.gov.br" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition">
+                <span class="text-brand-gold">↗</span>
+                <span><strong>Piso Regional — Paraná (PR)</strong></span>
+              </a>
+              <a href="https://www.estado.rs.gov.br" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition">
+                <span class="text-brand-gold">↗</span>
+                <span><strong>Piso Regional — Rio Grande do Sul (RS)</strong></span>
+              </a>
+              <a href="https://www.gov.br/trabalho-e-emprego/pt-br" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition">
+                <span class="text-brand-gold">↗</span>
+                <span><strong>Publicações Oficiais</strong> (Outros Estados / MTE)</span>
+              </a>
+              <a href="https://fgtsdigital.sistema.gov.br/portal/login" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-gold/20 hover:bg-brand-gold/30 border border-brand-gold/40 transition">
+                <span class="text-brand-goldLight">↗</span>
+                <span><strong>FGTS Digital</strong> (Portal de Login)</span>
+              </a>
+              <a href="https://fap-mps.dataprev.gov.br/" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-gold/20 hover:bg-brand-gold/30 border border-brand-gold/40 transition">
+                <span class="text-brand-goldLight">↗</span>
+                <span><strong>FAP Web</strong> (Dataprev / MPS)</span>
+              </a>
+              <a href="https://det.sit.trabalho.gov.br/login?r=%2Fservicos" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-gold/20 hover:bg-brand-gold/30 border border-brand-gold/40 transition">
+                <span class="text-brand-goldLight">↗</span>
+                <span><strong>DET</strong> (Domicílio Eletrônico Trabalhista)</span>
+              </a>
+              <a href="https://www.caixa.gov.br/empresa/conectividade-social/Paginas/default.aspx" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-gold/20 hover:bg-brand-gold/30 border border-brand-gold/40 transition">
+                <span class="text-brand-goldLight">↗</span>
+                <span><strong>Conectividade Social</strong> (Caixa)</span>
+              </a>
+              <a href="https://mediador.trabalho.gov.br/sistemas/mediador/ConsultarInstColetivo" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-gold/20 hover:bg-brand-gold/30 border border-brand-gold/40 transition">
+                <span class="text-brand-goldLight">↗</span>
+                <span><strong>Sistema Mediador</strong> (Consultar CCT/ACT)</span>
+              </a>
+              <a href="https://servicos.mte.gov.br/empregador/#/login" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-gold/20 hover:bg-brand-gold/30 border border-brand-gold/40 transition">
+                <span class="text-brand-goldLight">↗</span>
+                <span><strong>Empregador Web</strong> (MTE / Seguro-Desemprego)</span>
+              </a>
+            </div>
+
+            <!-- Busca por Mais Conhecimento -->
+            <div class="mt-4 pt-4 border-t border-white/10">
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-goldLight mb-2.5">
+                🎓 Busca por Mais Conhecimento (Aulas Recomendadas)
+              </p>
+              <a href="https://www.youtube.com/@nataliasantosamodp" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-red-600/90 hover:bg-red-600 border border-red-400/40 text-white transition">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-base">▶</span>
+                  <div>
+                    <p class="text-xs font-bold leading-tight">Canal Natália Santos — Amo DP (YouTube)</p>
+                    <p class="text-[11px] text-red-100">Aulas práticas, atualizações e dicas de Departamento Pessoal</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold shrink-0">Acessar ↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03. Os 3 Pilares Intocáveis do DP -->
+        <section id="pilares" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 scroll-mt-20">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Módulo 03</span>
+            <span class="h-px flex-1 bg-brand-gold/30"></span>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-brand-dark mb-5">Os 3 Pilares Intocáveis do DP</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+            <div class="rounded-xl border border-gray-200 p-5 bg-gray-50/70">
+              <div class="w-10 h-10 rounded-lg bg-brand-dark text-brand-gold flex items-center justify-center font-bold mb-3">01</div>
+              <h3 class="font-bold text-brand-dark mb-2">Prazos são Sagrados</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                A folha tem data para cair na conta; impostos têm data de vencimento. Um dia de atraso significa multas severas para o cliente ou desamparo financeiro para o trabalhador.
+              </p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5 bg-gray-50/70">
+              <div class="w-10 h-10 rounded-lg bg-brand-dark text-brand-gold flex items-center justify-center font-bold mb-3">02</div>
+              <h3 class="font-bold text-brand-dark mb-2">Atenção aos Detalhes</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Um erro de digitação (CPF, data de admissão, horas extras) torna-se um passivo gigante. Conferir duas vezes é a essência absoluta do nosso trabalho.
+              </p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5 bg-gray-50/70">
+              <div class="w-10 h-10 rounded-lg bg-brand-dark text-brand-gold flex items-center justify-center font-bold mb-3">03</div>
+              <h3 class="font-bold text-brand-dark mb-2">Sigilo Absoluto</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Lidamos com dados ultrassensíveis: salários, endereços, dependentes e diagnósticos médicos. O que se vê no DP, morre no DP.
+              </p>
+            </div>
+          </div>
+
+          <!-- Calendário de Vencimentos (Folha e Impostos) -->
+          <div class="rounded-xl border border-brand-gold/40 bg-brand-cream/40 overflow-hidden">
+            <div class="bg-brand-dark text-white px-5 py-3 flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-bold text-sm sm:text-base text-brand-goldLight">📅 Calendário de Vencimentos — Folha de Pagamento &amp; Impostos</h3>
+              <span class="text-[11px] text-gray-300">Referência mensal (mês seguinte ao trabalhado)</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse">
+                <thead class="bg-brand-cream text-brand-dark text-xs uppercase tracking-wider border-b border-brand-gold/30">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Obrigação / Tributo</th>
+                    <th class="px-4 py-3 font-semibold whitespace-nowrap">Vencimento</th>
+                    <th class="px-4 py-3 font-semibold">Regra em dia não útil</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 bg-white text-gray-700 text-xs sm:text-sm">
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-brand-dark">Salário Mensal (Folha de Pagamento)</td>
+                    <td class="px-4 py-3 whitespace-nowrap font-medium">Até o 5º dia útil</td>
+                    <td class="px-4 py-3">Sábado conta como dia útil para pagamento salarial (salvo CCT mais benéfica).</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-brand-dark">eSocial — Fechamento da Folha (S-1299)</td>
+                    <td class="px-4 py-3 whitespace-nowrap font-medium">Até o dia 15</td>
+                    <td class="px-4 py-3">Prorroga para o 1º dia útil seguinte se cair em dia não útil para fins fiscais.</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-brand-dark">FGTS Digital (GFD)</td>
+                    <td class="px-4 py-3 whitespace-nowrap font-medium">Até o dia 20</td>
+                    <td class="px-4 py-3">Antecipa para o dia útil imediatamente anterior.</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-brand-dark">DARF Previdenciário / DCTFWeb (INSS e IRRF)</td>
+                    <td class="px-4 py-3 whitespace-nowrap font-medium">Até o dia 20</td>
+                    <td class="px-4 py-3">Antecipa para o dia útil imediatamente anterior.</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-brand-dark">eSocial — 13º Salário (Anual)</td>
+                    <td class="px-4 py-3 whitespace-nowrap font-medium">Até 20 de dezembro</td>
+                    <td class="px-4 py-3">Antecipa para o dia útil anterior (1ª parcela paga entre fev. e nov.; 2ª até 20/12).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04. Ciclo de Vida do Trabalhador -->
+        <section id="ciclo" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 scroll-mt-20">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Módulo 04</span>
+            <span class="h-px flex-1 bg-brand-gold/30"></span>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-brand-dark mb-5">O Ciclo de Vida do Trabalhador</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-xl border border-brand-gold/40 bg-brand-cream/60 p-4">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-brand-dark text-brand-gold">Domínio + eSocial</span>
+              <h3 class="font-bold text-brand-dark mt-3 mb-1.5">1. A Chegada (Admissão)</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Conferência de documentos, registro no sistema, contrato de experiência e envio do S-2200.</p>
+            </div>
+            <div class="rounded-xl border border-brand-gold/40 bg-brand-cream/60 p-4">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-brand-dark text-brand-gold">Domínio</span>
+              <h3 class="font-bold text-brand-dark mt-3 mb-1.5">2. O Dia a Dia (Rotina)</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Lançamento de horas, faltas e variáveis, geração de holerites e guias (INSS, FGTS, IRRF).</p>
+            </div>
+            <div class="rounded-xl border border-brand-gold/40 bg-brand-cream/60 p-4">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-brand-dark text-brand-gold">Domínio + eSocial</span>
+              <h3 class="font-bold text-brand-dark mt-3 mb-1.5">3. As Pausas (Férias)</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Controle de direitos, cálculos de férias (pagamento até 2 dias úteis antes) e licenças (S-2230).</p>
+            </div>
+            <div class="rounded-xl border border-brand-gold/40 bg-brand-cream/60 p-4">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-brand-dark text-brand-gold">Domínio + Conferência eSocial</span>
+              <h3 class="font-bold text-brand-dark mt-3 mb-1.5">4. A Saída (Rescisão)</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Pedido de demissão ou dispensa, cálculo do TRCT, verbas finais e encerramento do vínculo. <strong>Feito sempre pelo Sistema Domínio</strong>, com <strong>conferência posterior no portal do eSocial</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05. TREINAMENTO INTENSIVO DA 1ª SEMANA -->
+        <section id="intensivo-semana1" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-2 border-brand-gold scroll-mt-20">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Módulo 05 • Onboarding Acelerado</span>
+              <h2 class="font-serif text-2xl font-bold text-brand-dark mt-1">Treinamento Intensivo — 1ª Semana (5 Dias)</h2>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand-dark text-brand-goldLight">
+              Início: 11/01/2027 (Segunda)
+            </span>
+          </div>
+          <p class="text-sm text-gray-600 mb-5">
+            Cronograma intensivo de <strong>5 dias</strong> no <strong>Sistema Domínio Folha &amp; eSocial</strong> para autonomia nas rotinas básicas de Departamento Pessoal. O progresso abaixo é salvo automaticamente no navegador.
+          </p>
+
+          <!-- Barra de Progresso do Intensivo -->
+          <div class="bg-brand-cream border border-brand-gold/40 rounded-xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="flex-1">
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="text-xs font-bold text-brand-dark uppercase tracking-wider">Progresso do Intensivo (1ª Semana)</span>
+                <span id="intensivo-label" class="text-xs font-bold text-brand-goldDark">0% (0/22 tarefas)</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                <div id="intensivo-bar" class="bg-brand-gold h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <button type="button" id="reset-intensivo" class="no-print text-xs px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition shrink-0 font-medium">
+              Limpar Intensivo
+            </button>
+          </div>
+
+          <div class="space-y-5" id="intensivo-container">
+
+            <!-- DIA 1 -->
+            <div class="day-card rounded-xl border border-gray-200 overflow-hidden bg-white">
+              <div class="bg-brand-dark text-white px-5 py-3 flex flex-wrap justify-between items-center gap-2 border-l-4 border-brand-gold">
+                <h3 class="font-bold text-sm sm:text-base">Dia 1 — Configurações Iniciais e Parametrização</h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-gold text-brand-dark">11/01 (Segunda)</span>
+              </div>
+              <div class="divide-y divide-gray-100 px-5">
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d1-1" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Regime da Empresa e Classificação Tributária</span>
+                    <span class="text-xs text-gray-600">Configurar o regime (Simples Nacional, Lucro Real/Presumido, MEI) e conferir a Tabela 08 do eSocial (códigos 01, 02, 03, 04, 21 ou 99).</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d1-2" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Aba Cálculo, Unidade de Cálculo e Data de Pagamento</span>
+                    <span class="text-xs text-gray-600">Definir tabela própria de rubricas (<em>Usa rubricas da empresa</em>), discriminação de DSR, lançamento de horas (decimais vs. minutos), proporcionalidade (30 dias vs. dias do mês) e vencimento da folha.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d1-3" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Configuração de Serviços, Filiais e FAP</span>
+                    <span class="text-xs text-gray-600">Conferir configuração da guia de INSS no Serviço e atualização da vigência do fator FAP em Filiais.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d1-4" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Cadastro de Feriados</span>
+                    <span class="text-xs text-gray-600">Verificar e cadastrar feriados fixos e móveis nos níveis federal, estadual, municipal e sindical.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d1-5" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Atualização das Tabelas Legais e Certificados Digitais</span>
+                    <span class="text-xs text-gray-600">Atualizar tabelas de INSS, IRRF e <strong>Salário-Mínimo 2027 (R$ 1.743,00 — Decreto nº 13.219/2026)</strong>. Vincular certificado digital (por procuração em Contadores ou próprio em Empresas &gt; Autenticação).</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- DIA 2 -->
+            <div class="day-card rounded-xl border border-gray-200 overflow-hidden bg-white">
+              <div class="bg-brand-dark text-white px-5 py-3 flex flex-wrap justify-between items-center gap-2 border-l-4 border-brand-gold">
+                <h3 class="font-bold text-sm sm:text-base">Dia 2 — Cadastros Iniciais e Admissões</h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-gold text-brand-dark">12/01 (Terça)</span>
+              </div>
+              <div class="divide-y divide-gray-100 px-5">
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d2-1" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Cadastro de Cargos, Horários e Jornadas</span>
+                    <span class="text-xs text-gray-600">Acessar <code>Arquivo &gt; Cargos</code> (CBO 2002), <code>Arquivo &gt; Horários</code> e <code>Arquivo &gt; Jornadas</code> (padrão, variável ou escalas).</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d2-2" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Admissão de Empregado (S-2200)</span>
+                    <span class="text-xs text-gray-600">Em <code>Arquivo &gt; Empregados</code>, preencher Nome, CPF, Data de Nascimento, Endereço, Raça/Cor, dados contratuais e categoria eSocial <code>101</code>.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d2-3" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Trabalhadores Sem Vínculo (S-2300)</span>
+                    <span class="text-xs text-gray-600">Cadastrar Estagiários (<code>Arquivo &gt; Estagiários &gt; Cadastros</code>, categoria <code>901</code>) e Contribuintes/Sócios (<code>Arquivo &gt; Contribuintes</code>, categoria <code>723</code>).</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d2-4" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Emissão do Kit Admissional</span>
+                    <span class="text-xs text-gray-600">Em <code>Relatórios &gt; Cadastrais &gt; Admissionais</code>, emitir: Contrato de Experiência, Ficha Registro, Declaração/Renúncia de VT, Termo LGPD, Acordo de Compensação de Horas, Autorização para Desconto de Contribuição Sindical e Declaração de Encargos de Família. <strong>Atenção:</strong> se o salário estiver dentro do limite do teto para recebimento de salário-família, incluir também o <em>Termo de Responsabilidade</em> e a <em>Ficha de Salário-Família</em>.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d2-5" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Alterações Cadastrais (S-2205) e Contratuais (S-2206 / S-2306)</span>
+                    <span class="text-xs text-gray-600">Diferenciar quando usar <strong>Retificação</strong> (correção de erro/esquecimento) e <strong>Alteração</strong> (mudança real para manter o histórico).</span>
+                  </div>
+                </label>
+              </div>
+              <div class="mx-5 mb-4 p-3 rounded-lg bg-amber-50 border-l-4 border-brand-gold text-xs text-amber-900">
+                <strong>Atenção eSocial (Fim da escala 6x1):</strong> Acompanhar os novos códigos de jornada no leiaute do eSocial e garantir que as atualizações dos vínculos ativos sejam informadas até o prazo de 15 de janeiro.
+              </div>
+            </div>
+
+            <!-- DIA 3 -->
+            <div class="day-card rounded-xl border border-gray-200 overflow-hidden bg-white">
+              <div class="bg-brand-dark text-white px-5 py-3 flex flex-wrap justify-between items-center gap-2 border-l-4 border-brand-gold">
+                <h3 class="font-bold text-sm sm:text-base">Dia 3 — Afastamentos, Férias e Rubricas</h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-gold text-brand-dark">13/01 (Quarta)</span>
+              </div>
+              <div class="divide-y divide-gray-100 px-5">
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d3-1" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Lançamento de Afastamentos (S-2230)</span>
+                    <span class="text-xs text-gray-600">Em <code>Processos &gt; Afastamentos</code>, lançar doença até 15 dias (motivo <code>18</code>) e novo afastamento pela mesma doença que ultrapasse 15 dias (motivo <code>12</code>, somando dias anteriores).</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d3-2" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Cálculo de Férias Individuais e Coletivas (S-2230)</span>
+                    <span class="text-xs text-gray-600">Em <code>Processos &gt; Férias</code>, calcular férias conferindo período aquisitivo, gozo, data de pagamento, faltas, abono pecuniário e recibo.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d3-3" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Conceito e Cadastro de Rubricas (S-1010)</span>
+                    <span class="text-xs text-gray-600">Compreender os 4 tipos (Provento, Desconto, Informativa e Informativa Dedutora) e copiar rubrica padrão para criar nova Hora Extra.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d3-4" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Lançamento de Rubricas (4 Formas)</span>
+                    <span class="text-xs text-gray-600">Praticar lançamentos <em>Por Empregado</em>, <em>Por Rubrica</em>, <em>Em Grupo</em> e <em>Automáticos</em>. Memorizar: <code>40</code> (Horas Faltas), <code>8792</code> (Dias Faltas), <code>8069</code> (Horas Faltas Parcial) e <code>7</code> (Horas Justificadas).</span>
+                  </div>
+                </label>
+              </div>
+              <div class="mx-5 mb-4 p-3 rounded-lg bg-amber-50 border-l-4 border-brand-gold text-xs text-amber-900">
+                <strong>Regras de ouro do Dia 3:</strong> Para Hora Extra, somar 100% ao adicional no campo Taxa (ex.: HE 70% = informar <code>170,0000</code>). Para horas decimais, dividir os minutos por 60 (ex.: 4h30 = <code>4,50</code>).
+              </div>
+            </div>
+
+            <!-- DIA 4 -->
+            <div class="day-card rounded-xl border border-gray-200 overflow-hidden bg-white">
+              <div class="bg-brand-dark text-white px-5 py-3 flex flex-wrap justify-between items-center gap-2 border-l-4 border-brand-gold">
+                <h3 class="font-bold text-sm sm:text-base">Dia 4 — Rescisões e Cálculos de Folha</h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-gold text-brand-dark">14/01 (Quinta)</span>
+              </div>
+              <div class="divide-y divide-gray-100 px-5">
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d4-1" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Aviso Prévio Individual e em Grupo</span>
+                    <span class="text-xs text-gray-600">Em <code>Processos &gt; Rescisões &gt; Aviso Prévio</code>, emitir aviso trabalhado ou indenizado conferindo a projeção da Lei 12.506/2011 (3 dias por ano completo).</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d4-2" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Cálculo de Rescisão Individual (S-2299 / S-2399)</span>
+                    <span class="text-xs text-gray-600">Em <code>Processos &gt; Rescisões &gt; Individual</code>, informar o saldo em banco do FGTS para fins rescisórios (batimento com o FGTS Digital), código de saque e causa de afastamento.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d4-3" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Rescisão Complementar, Aposentadoria e Transferências</span>
+                    <span class="text-xs text-gray-600">Noções gerais de cálculo complementar (dissídio/HE), aposentadoria com rescisão e transferências entre matriz/filial ou grupo econômico.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d4-4" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">Cálculo e Conferência da Folha Mensal</span>
+                    <span class="text-xs text-gray-600">Executar cálculo de Folha Mensal, Adiantamento, Complementar, PLR e 13º Salário. Conferir memória de cálculo de INSS, IRRF e Insalubridade.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- DIA 5 -->
+            <div class="day-card rounded-xl border border-gray-200 overflow-hidden bg-white">
+              <div class="bg-brand-dark text-white px-5 py-3 flex flex-wrap justify-between items-center gap-2 border-l-4 border-brand-gold">
+                <h3 class="font-bold text-sm sm:text-base">Dia 5 — Prática Guiada e Checklist de Autonomia</h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-gold text-brand-dark">15/01 (Sexta)</span>
+              </div>
+              <div class="divide-y divide-gray-100 px-5">
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d5-1" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">1. Conferir Tabelas Legais</span>
+                    <span class="text-xs text-gray-600">Validar se as tabelas de INSS, IRRF e Salário-Mínimo 2027 (R$ 1.743,00) estão atualizadas na empresa de treinamento.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d5-2" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">2. Estrutura Organizacional</span>
+                    <span class="text-xs text-gray-600">Cadastrar 1 cargo, 1 horário e 1 jornada do zero.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d5-3" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">3. Admissões e Kit Admissional</span>
+                    <span class="text-xs text-gray-600">Admitir 1 empregado (S-2200) e 1 estagiário (S-2300) e gerar o Kit Admissional completo.</span>
+                  </div>
+                </label>
+                <label class="check-item flex items-start gap-3 py-3 cursor-pointer">
+                  <input type="checkbox" id="d5-4" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+                  <div>
+                    <span class="item-title font-semibold text-sm text-brand-dark block">4. Lançamentos, Folha e Validação eSocial</span>
+                    <span class="text-xs text-gray-600">Lançar 1 atestado de 5 dias e 1 falta parcial de 2h30 (<code>2,50</code>), calcular a folha mensal, conferir o holerite e verificar o status <em>Validado</em> no eSocial.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 06. Trilha Prática de 4 Semanas -->
+        <section id="trilha" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 scroll-mt-20">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Módulo 06</span>
+            <span class="h-px flex-1 bg-brand-gold/30"></span>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-brand-dark mb-5">Sua Trilha Prática de 4 Semanas (Evolução Contínua)</h2>
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row gap-4 p-4 rounded-xl border border-gray-200 bg-gray-50">
+              <div class="sm:w-32 shrink-0">
+                <span class="inline-block px-3 py-1 rounded-lg bg-brand-dark text-brand-gold font-bold text-xs">SEMANA 01</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold text-brand-dark">A Porta de Entrada (Intensivo + Cadastros)</h3>
+                <p class="text-sm text-gray-600 mt-1">Seleção de empresa e competência, cadastro em <code>Controle &gt; Empregados</code>, emissão de documentos admissionais e envio/validação do evento <strong>S-2200</strong>.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href="https://suporte.dominioatendimento.com/sgsc/faces/academy-treinamento.html?codigo=95&sessao=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-gold text-brand-dark hover:bg-brand-goldLight transition">
+                    🎓 Domínio Academy — Treinamento Folha (Sessão 1)
+                  </a>
+                  <a href="https://www.youtube.com/live/E-6odCc-jcQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-600 text-white hover:bg-red-700 transition">
+                    ▶ YouTube — Dia 1: Configurações Iniciais
+                  </a>
+                  <a href="https://www.youtube.com/live/L91iMD4DUJY" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-600 text-white hover:bg-red-700 transition">
+                    ▶ YouTube — Dia 2: Cadastros Iniciais
+                  </a>
+                  <a href="https://www.youtube.com/live/xcThGqIh7A0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-600 text-white hover:bg-red-700 transition">
+                    ▶ YouTube — Dia 3: Rescisão, Férias, Afast. e Rubricas
+                  </a>
+                  <a href="https://suporte.dominioatendimento.com/sgsc/faces/solucao.html?codigo=5637" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-dark text-brand-goldLight hover:opacity-90 transition">
+                    📘 Central de Soluções Domínio (Cód. 5637)
+                  </a>
+                  <a href="https://www.gov.br/esocial/pt-br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    ↗ Portal Oficial eSocial
+                  </a>
+                  <a href="#intensivo-semana1" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    🔗 Intensivo (1ª Semana)
+                  </a>
+                  <a href="#admissao" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    🔗 Passo a Passo da Admissão
+                  </a>
+                  <a href="#checklist" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    ☑ Checklist de Admissão
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 p-4 rounded-xl border border-gray-200 bg-gray-50">
+              <div class="sm:w-32 shrink-0">
+                <span class="inline-block px-3 py-1 rounded-lg bg-brand-dark text-brand-gold font-bold text-xs">SEMANA 02</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold text-brand-dark">O Pulso do Mês (Variáveis e Afastamentos)</h3>
+                <p class="text-sm text-gray-600 mt-1">Atestados (regra dos 15 dias empresa vs. INSS), horas extras, faltas e comissões em <code>Movimentos &gt; Lançamentos &gt; Por Empregado/Rubrica</code>, adiantamento e evento <strong>S-2230</strong>.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href="https://www.youtube.com/live/xcThGqIh7A0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-600 text-white hover:bg-red-700 transition">
+                    ▶ YouTube — Dia 3: Afastamentos e Rubricas
+                  </a>
+                  <a href="https://suporte.dominioatendimento.com/sgsc/faces/solucao.html?codigo=5637" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-dark text-brand-goldLight hover:opacity-90 transition">
+                    📘 Central de Soluções Domínio (Cód. 5637)
+                  </a>
+                  <a href="https://www.gov.br/esocial/pt-br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    ↗ Portal Oficial eSocial
+                  </a>
+                  <a href="#intensivo-semana1" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    🔗 Dia 3 — Afastamentos e Rubricas
+                  </a>
+                  <a href="#prazos-esocial" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    🔗 Tabela de Prazos eSocial (S-2230)
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 p-4 rounded-xl border border-gray-200 bg-gray-50">
+              <div class="sm:w-32 shrink-0">
+                <span class="inline-block px-3 py-1 rounded-lg bg-brand-dark text-brand-gold font-bold text-xs">SEMANA 03</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold text-brand-dark">O Coração do DP (Férias, Folha e Fechamento)</h3>
+                <p class="text-sm text-gray-600 mt-1">Cálculo de férias (<code>Processos &gt; Férias &gt; Individual</code>), conferência de extrato mensal (INSS, FGTS, IRRF) e fechamento no eSocial (<strong>S-1200</strong>, <strong>S-1210</strong> e <strong>S-1299</strong>) para geração de DCTFWeb e FGTS Digital.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href="https://www.youtube.com/live/xcThGqIh7A0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-600 text-white hover:bg-red-700 transition">
+                    ▶ YouTube — Dia 3: Férias e Cálculos da Folha
+                  </a>
+                  <a href="https://suporte.dominioatendimento.com/sgsc/faces/academy-treinamento.html?codigo=95&sessao=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-gold text-brand-dark hover:bg-brand-goldLight transition">
+                    🎓 Domínio Academy (Iniciantes Folha)
+                  </a>
+                  <a href="https://www.gov.br/esocial/pt-br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-dark text-brand-goldLight hover:opacity-90 transition">
+                    ↗ Portal Oficial eSocial
+                  </a>
+                  <a href="https://fgtsdigital.sistema.gov.br/portal/login" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    ↗ FGTS Digital
+                  </a>
+                  <a href="#pilares" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    📅 Calendário de Vencimentos
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 p-4 rounded-xl border border-gray-200 bg-gray-50">
+              <div class="sm:w-32 shrink-0">
+                <span class="inline-block px-3 py-1 rounded-lg bg-brand-dark text-brand-gold font-bold text-xs">SEMANA 04</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold text-brand-dark">O Ciclo se Encerra (Rescisões e Arquivo Digital)</h3>
+                <p class="text-sm text-gray-600 mt-1">Cálculo rescisório (<code>Processos &gt; Rescisão</code>), emissão do TRCT e organização digital com nomenclatura padrão: <code>[AAAA-MM] - [Nome do Cliente] - [Folha]</code>.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href="https://www.youtube.com/live/xcThGqIh7A0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-600 text-white hover:bg-red-700 transition">
+                    ▶ YouTube — Dia 3: Rescisão no Domínio
+                  </a>
+                  <a href="#rescisao" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-gold text-brand-dark hover:bg-brand-goldLight transition">
+                    🔗 Acessar Passo a Passo da Rescisão
+                  </a>
+                  <a href="https://www.gov.br/esocial/pt-br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-dark text-brand-goldLight hover:opacity-90 transition">
+                    ↗ Portal Oficial eSocial
+                  </a>
+                  <a href="https://servicos.mte.gov.br/empregador/#/login" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    ↗ Empregador Web (MTE)
+                  </a>
+                  <a href="https://www.caixa.gov.br/empresa/conectividade-social/Paginas/default.aspx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-dark hover:bg-brand-gold/10 transition">
+                    ↗ Conectividade Social
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07. Passo a Passo da Admissão -->
+        <section id="admissao" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-2 border-brand-gold/60 scroll-mt-20">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Módulo 07 • POP Admissional</span>
+            <span class="h-px flex-1 bg-brand-gold/30"></span>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-brand-dark mb-3">Passo a Passo da Admissão no Sistema Domínio</h2>
+          <p class="text-sm text-gray-600 mb-5">
+            Todo processo admissional deve ser feito pelo <strong>Sistema Domínio</strong>, respeitando o prazo legal de envio ao <strong>eSocial</strong> e conferindo todos os dados pessoais na base da Receita Federal (Nome Civil, CPF e Data de Nascimento).
+          </p>
+
+          <!-- Fluxo Geral (4 Etapas) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50">
+              <h3 class="font-bold text-brand-dark mb-2">1. Conferência Documental Prévia</h3>
+              <ul class="text-sm text-gray-600 space-y-1.5">
+                <li>• Receber documentos até 5 dias antes do início das atividades.</li>
+                <li>• Dupla checagem de Nome completo, CPF e Data de Nascimento (validados na Receita Federal).</li>
+                <li>• Confirmar dependentes (com CPF), cargo, salário, jornada e sindicato/CCT.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50">
+              <h3 class="font-bold text-brand-dark mb-2">2. Cadastro no Sistema Domínio</h3>
+              <ul class="text-sm text-gray-600 space-y-1.5">
+                <li>• Selecionar empresa cliente e competência correta (mês/ano).</li>
+                <li>• Acessar o menu correspondente ao tipo de vínculo (<code>Arquivo &gt; Empregados</code>, <code>Estagiários</code> ou <code>Contribuintes</code>).</li>
+                <li>• Preencher abas: Dados Pessoais, Profissionais, Dependentes e Sindicato/CCT.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50">
+              <h3 class="font-bold text-brand-dark mb-2">3. Emissão do Kit Admissional</h3>
+              <ul class="text-sm text-gray-600 space-y-1.5">
+                <li>• Acessar <code>Relatórios &gt; Cadastrais &gt; Admissionais</code>.</li>
+                <li>• Emitir: Contrato de Experiência, Ficha Registro, Declaração/Renúncia de VT, Termo LGPD, Acordo de Compensação de Horas, Autorização para Desconto de Contribuição Sindical e Declaração de Encargos de Família.</li>
+                <li>• <strong>Salário-Família:</strong> se o salário estiver dentro do limite do teto, incluir também o Termo de Responsabilidade e a Ficha de Salário-Família.</li>
+                <li>• Colher assinaturas e salvar no prontuário digital do cliente.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50">
+              <h3 class="font-bold text-brand-dark mb-2">4. Transmissão no eSocial</h3>
+              <ul class="text-sm text-gray-600 space-y-1.5">
+                <li>• Garantir tabelas pré-requisitos (<strong>S-1000</strong> e <strong>S-1005</strong>) enviadas.</li>
+                <li>• Transmitir <strong>S-2200</strong> (empregados/aprendiz) ou <strong>S-2300</strong> (estagiários/contribuintes/TSVE).</li>
+                <li>• Confirmar retorno com status <strong>Validado</strong> em <code>Controle &gt; eSocial</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Todos os Tipos de Admissões / Contratações Possíveis -->
+          <h3 class="font-bold text-brand-dark text-base mb-3">Todos os Tipos de Admissão / Contratação: Características e Documentos</h3>
+          <div class="space-y-3">
+
+            <!-- 1. Empregado (CLT Geral) -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-brand-cream/40">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-bold text-brand-dark text-sm">1. Empregado (CLT — Regra Geral)</h4>
+                <div class="flex gap-1.5">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2200</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-gold text-brand-dark">Categoria: 101</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed mb-1.5">
+                <strong>Características:</strong> Vínculo empregatício regido pela CLT, com subordinação, habitualidade, pessoalidade e onerosidade. Possui direito a FGTS (8%), INSS, férias + 1/3, 13º salário, aviso prévio, VT e demais verbas trabalhistas. <strong>Prazo eSocial:</strong> até o dia imediatamente anterior ao início das atividades. <strong>SST (S-2220 e S-2240):</strong> obrigatório até o dia 15 do mês seguinte.
+              </p>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Documentos necessários:</strong> RG (frente e verso), CPF, Título de Eleitor, Comprovante de Residência (até 90 dias), Comprovante de Escolaridade, PIS/NIS/NIT/PASEP, Certidão de Nascimento ou Casamento, ASO Admissional, Ficha de Admissão com Autodeclaração Racial (Lei nº 14.553/2023), 1 foto 3x4 (opcional). Conforme o caso: Reservista (homens 18–45 anos), CNH, Registro em Conselho de Classe, Comprovante de Conta Bancária, dados de VT, último holerite de outro vínculo (teto INSS), RNM/Passaporte (estrangeiros) e documentos de dependentes (Certidão + CPF obrigatórios, vacinação &lt; 7 anos, frequência escolar 7–14 anos, matrícula 21–24 anos para IRRF).
+              </p>
+            </div>
+
+            <!-- 2. Estagiário -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-bold text-brand-dark text-sm">2. Estagiário (Lei nº 11.788/2008)</h4>
+                <div class="flex gap-1.5">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2300</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-gold text-brand-dark">Categoria: 901</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed mb-1.5">
+                <strong>Características:</strong> Sem vínculo empregatício (TSVE). Regido pela Lei do Estágio, exige matrícula e frequência regular em instituição de ensino. Recebe bolsa-auxílio (obrigatória no estágio não obrigatório), auxílio-transporte e recesso remunerado (30 dias a cada 12 meses). Não tem FGTS, INSS patronal, 13º salário nem aviso prévio. <strong>Prazo eSocial:</strong> até o dia 15 do mês subsequente ao início. <strong>SST:</strong> facultativo. No Domínio: <code>Arquivo &gt; Estagiários &gt; Cadastros</code>.
+              </p>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Documentos necessários:</strong> TCE (Termo de Compromisso de Estágio) assinado pela empresa, estagiário e instituição de ensino (ou agente de integração), Comprovante de Matrícula atualizado, RG, CPF, Comprovante de Residência, Dados Bancários, Apólice de Seguro contra Acidentes Pessoais e Autodeclaração Racial. (Se estrangeiro: RNM/RNE e passaporte com visto válido).
+              </p>
+            </div>
+
+            <!-- 3. Menor Aprendiz -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-brand-cream/40">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-bold text-brand-dark text-sm">3. Menor Aprendiz (Lei da Aprendizagem / CLT)</h4>
+                <div class="flex gap-1.5">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2200</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-gold text-brand-dark">Categoria: 103</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed mb-1.5">
+                <strong>Características:</strong> Contrato de trabalho especial por prazo determinado (até 2 anos), com vínculo empregatício (CLT), para jovens de 14 a 24 anos (sem limite máximo para PCD). Possui FGTS diferenciado de <strong>2%</strong>, direito a férias (coincidindo com as escolares para menores de 18 anos), 13º salário e salário-mínimo/hora (ou piso mais benéfico). Exige informar o CNPJ da entidade qualificadora no S-2200 (<code>cnpjEntQual</code>) e se a contratação é direta (1) ou indireta (2). <strong>Prazo eSocial:</strong> até o dia anterior ao início. <strong>SST:</strong> obrigatório (S-2220 e S-2240).
+              </p>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Documentos necessários:</strong> Todos os documentos de Empregado CLT + Contrato de Aprendizagem, Comprovante de Matrícula e Frequência Escolar (ensino fundamental/médio, se não concluído), Declaração/Contrato da Entidade Formadora (ex.: SENAI, SENAC, CIEE) e RG/CPF + assinatura do responsável legal (quando menor de 18 anos).
+              </p>
+            </div>
+
+            <!-- 4. Contribuinte Individual (Pró-Labore / Sócio / Diretor) -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-bold text-brand-dark text-sm">4. Contribuinte Individual — Sócio / Pró-Labore / Diretor</h4>
+                <div class="flex gap-1.5">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2300</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-gold text-brand-dark">Categorias: 721 / 722 / 723</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed mb-1.5">
+                <strong>Características:</strong> Sem vínculo empregatício (TSVE). Sócio-administrador com retirada de pró-labore usa categoria <strong>723</strong>; Diretor não empregado com FGTS usa <strong>721</strong> e sem FGTS usa <strong>722</strong>. Possui desconto de INSS de <strong>11%</strong> (respeitando o teto) e IRRF conforme tabela progressiva. Não tem direito a 13º, férias nem aviso prévio (exceto FGTS se optante na cat. 721). <strong>Prazo eSocial:</strong> até o dia 15 do mês subsequente ao início. <strong>SST:</strong> facultativo. No Domínio: <code>Arquivo &gt; Contribuintes</code>.
+              </p>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Documentos necessários:</strong> Ficha de Cadastro de Pró-Labore preenchida e assinada (com Autodeclaração Racial e consentimento LGPD), RG, CPF, NIT/PIS/PASEP, Comprovante de Residência, Contrato Social / Última Alteração Contratual (comprovando poderes de administração), Dados Bancários/PIX, CPF dos dependentes (para IRRF), comprovante de outro vínculo com retenção de INSS (para controle de teto) e ofício de pensão alimentícia (se houver).
+              </p>
+            </div>
+
+            <!-- 5. RPA (Recibo de Pagamento Autônomo) -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-brand-cream/40">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-bold text-brand-dark text-sm">5. Autônomo / RPA (Recibo de Pagamento Autônomo)</h4>
+                <div class="flex gap-1.5">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-1200 (S-2300 opc.)</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-gold text-brand-dark">Categorias: 701 / 711 / 712 / 741</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed mb-1.5">
+                <strong>Características:</strong> Prestador de serviço pessoa física eventual, sem subordinação e sem vínculo empregatício. Envio do <strong>S-2300 é facultativo</strong> — os valores são informados diretamente no evento <strong>S-1200</strong> (remuneração). Retenções aplicáveis: <strong>INSS 11%</strong> (20% se contratante for EBAS), <strong>IRRF</strong> (tabela progressiva) e <strong>ISS</strong> conforme município. Para transportador autônomo (cat. 711/712), a base de INSS é de 20% do frete + desconto de SEST/SENAT. Para MEI (cat. 741) em serviços de hidráulica, eletricidade, pintura, alvenaria, carpintaria e manutenção de veículos, informa-se no CPF sem retenção do segurado (apenas CPP patronal).
+              </p>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Documentos necessários:</strong> RG, CPF, NIT/PIS/PASEP (ou inscrição na Previdência), Comprovante de Residência, Dados Bancários/PIX, Inscrição Municipal (CCM/ISS, se houver), Descrição detalhada do serviço prestado e valor bruto, Comprovante de outros vínculos/retiradas no mês (para cálculo de teto do INSS) e CPF dos dependentes (caso queira dedução de IRRF na fonte).
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 08. Passo a Passo da Rescisão -->
+        <section id="rescisao" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-2 border-brand-gold/60 scroll-mt-20">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Módulo 08 • POP Rescisório</span>
+            <span class="h-px flex-1 bg-brand-gold/30"></span>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-brand-dark mb-3">Passo a Passo da Rescisão (Tipos e Procedimentos)</h2>
+          <p class="text-sm text-gray-600 mb-6">
+            Toda rescisão deve ser <strong>calculada e emitida sempre pelo Sistema Domínio</strong> (<code>Processos &gt; Rescisões &gt; Individual</code>), com transmissão do evento <strong>S-2299</strong> (empregados) ou <strong>S-2399</strong> (trabalhadores sem vínculo) e <strong>conferência posterior no portal do eSocial</strong> e no <strong>FGTS Digital</strong>. O prazo legal de pagamento das verbas rescisórias e envio do evento de desligamento é de até <strong>10 dias corridos</strong> contados a partir do término do contrato (antecipando para o dia útil anterior caso caia em dia não útil).
+          </p>
+
+          <!-- Fluxo Geral no Sistema Domínio -->
+          <div class="rounded-xl bg-brand-dark text-white p-5 mb-6 border border-brand-gold/30">
+            <h3 class="font-bold text-sm uppercase tracking-wider text-brand-goldLight mb-3">⚙️ Fluxo Geral no Sistema Domínio (4 Etapas)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="bg-white/5 border border-white/10 rounded-lg p-3">
+                <span class="text-brand-gold font-bold block mb-1">1. Aviso &amp; Preparação</span>
+                Lançar aviso prévio (se aplicável) em <code>Processos &gt; Rescisões &gt; Aviso Prévio</code> e conferir faltas, horas extras, médias e férias vencidas.
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-lg p-3">
+                <span class="text-brand-gold font-bold block mb-1">2. Cálculo Individual</span>
+                Acessar <code>Processos &gt; Rescisões &gt; Individual</code>, selecionar o motivo exato, data de desligamento e informar o saldo do FGTS para fins rescisórios.
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-lg p-3">
+                <span class="text-brand-gold font-bold block mb-1">3. Kit Rescisório</span>
+                Emitir em <code>Relatórios &gt; Rescisão</code>: <strong>TRCT</strong>, Termo de Quitação/Homologação, aviso prévio e guias de pagamento (GRRF/FGTS Digital).
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-lg p-3">
+                <span class="text-brand-gold font-bold block mb-1">4. Envio &amp; Conferência</span>
+                Transmitir <strong>S-2299 / S-2399</strong>, conferir status <em>Validado</em> no portal do eSocial, gerar <strong>GFD</strong> no FGTS Digital e Seguro-Desemprego no Empregador Web (quando devido).
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabela Completa de Todos os Tipos de Rescisão -->
+          <h3 class="font-bold text-brand-dark text-base mb-3">Todos os Tipos de Rescisão e Procedimento para Cada Um</h3>
+          <div class="space-y-3">
+
+            <!-- 1. Dispensa sem Justa Causa -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-brand-cream/40">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">1. Dispensa sem Justa Causa (iniciativa do empregador)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2299</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Saldo de salário, aviso prévio trabalhado ou indenizado (com projeção da Lei nº 12.506/2011: +3 dias por ano completo), férias vencidas e proporcionais + 1/3, 13º salário proporcional, multa de 40% do FGTS e liberação de saque.<br />
+                <strong>Procedimento:</strong> Emitir aviso prévio em <code>Processos &gt; Rescisões &gt; Aviso Prévio</code> (se trabalhado, atenção à redução de 2h/dia ou 7 dias corridos). Calcular rescisão informando saldo de FGTS, gerar guia de multa + rescisão no FGTS Digital e emitir requerimento de <strong>Seguro-Desemprego</strong> no Empregador Web.
+              </p>
+            </div>
+
+            <!-- 2. Pedido de Demissão -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">2. Pedido de Demissão (iniciativa do empregado)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2299</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Saldo de salário, férias vencidas e proporcionais + 1/3 e 13º salário proporcional. Sem multa de 40%, sem saque de FGTS e sem Seguro-Desemprego.<br />
+                <strong>Procedimento:</strong> Receber carta de demissão escrita de próprio punho e assinada pelo colaborador. No Domínio, selecionar motivo <em>Pedido de Demissão</em> e definir se o aviso prévio será trabalhado, descontado (até 30 dias) ou dispensado pela empresa.
+              </p>
+            </div>
+
+            <!-- 3. Término de Contrato de Experiência (no prazo) -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-brand-cream/40">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">3. Término de Contrato de Experiência (no prazo)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2299</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Saldo de salário, férias proporcionais + 1/3 e 13º salário proporcional. Permite saque do FGTS, mas não há multa de 40% nem aviso prévio.<br />
+                <strong>Procedimento:</strong> Conferir a data exata do vencimento (45 ou 90 dias). Lançar no Domínio exatamente na data de término do contrato para não virar contrato por prazo indeterminado.
+              </p>
+            </div>
+
+            <!-- 4. Rescisão Antecipada de Experiência (pela empresa) -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">4. Rescisão Antecipada de Experiência (pelo empregador)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2299</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Saldo de salário, férias proporcionais + 1/3, 13º proporcional, multa de 40% do FGTS + indenização do Art. 479 da CLT (50% dos dias que faltam para encerrar o contrato).<br />
+                <strong>Procedimento:</strong> Selecionar o motivo de quebra antecipada pelo empregador no Domínio, conferir o cálculo automático do Art. 479 (ou cláusula assecuratória de aviso prévio, se houver no contrato) e recolher o FGTS rescisório.
+              </p>
+            </div>
+
+            <!-- 5. Rescisão Antecipada de Experiência (pelo empregado) -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-brand-cream/40">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">5. Rescisão Antecipada de Experiência (pelo empregado)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2299</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Saldo de salário, férias proporcionais + 1/3 e 13º proporcional. Sem saque do FGTS e sem multa de 40%.<br />
+                <strong>Procedimento:</strong> Arquivar carta de pedido de demissão. No Domínio, verificar se haverá desconto da indenização do Art. 480 da CLT (até 50% dos dias restantes, se houver cláusula/prejuízo comprovado).
+              </p>
+            </div>
+
+            <!-- 6. Dispensa por Justa Causa -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">6. Dispensa por Justa Causa (Art. 482 da CLT)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2299</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Apenas saldo de salário e férias vencidas + 1/3 (se houver). Não tem direito a aviso prévio, 13º proporcional, férias proporcionais, multa de 40%, saque de FGTS ou Seguro-Desemprego.<br />
+                <strong>Procedimento:</strong> Exigir respaldo jurídico/provas documentais da empresa (advertências, suspensões). No TRCT e no Domínio, lançar o motivo específico de Justa Causa (sem menção desabonadora na CTPS Digital).
+              </p>
+            </div>
+
+            <!-- 7. Rescisão por Acordo entre as Partes (Art. 484-A) -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-brand-cream/40">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">7. Rescisão por Acordo Mútuo (Art. 484-A da CLT)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2299</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Saldo de salário, 13º proporcional, férias vencidas e proporcionais + 1/3, <strong>metade (50%)</strong> do aviso prévio indenizado, <strong>multa de 20%</strong> do FGTS e movimentação de até <strong>80%</strong> do saldo do FGTS. Sem Seguro-Desemprego.<br />
+                <strong>Procedimento:</strong> Formalizar termo de acordo assinado por ambas as partes (e testemunhas). Selecionar motivo <em>Acordo entre Empregado e Empregador</em> no Domínio e conferir a multa de 20% no FGTS Digital.
+              </p>
+            </div>
+
+            <!-- 8. Rescisão por Falecimento do Empregado -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">8. Rescisão por Falecimento do Empregado</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2299</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Saldo de salário, férias vencidas e proporcionais + 1/3 e 13º proporcional. Sem aviso prévio e sem multa de 40%.<br />
+                <strong>Procedimento:</strong> Solicitar certidão de óbito e certidão de dependentes habilitados no INSS (ou alvará judicial). Transmitir o <strong>S-2299</strong> no CPF do empregado falecido e efetuar o pagamento aos dependentes/herdeiros legais.
+              </p>
+            </div>
+
+            <!-- 9. Rescisão Indireta / Judicial -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-brand-cream/40">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">9. Rescisão Indireta (Decisão Judicial)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2299 + S-2500</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Equivalentes à dispensa sem justa causa, conforme determinado na sentença ou acordo judicial.<br />
+                <strong>Procedimento:</strong> Lançar no eSocial seguindo exatamente a decisão judicial, preenchendo o motivo <strong>17 (Rescisão indireta)</strong> e o número do processo trabalhista (<code>nrProcTrab</code>). Diferenças de bases de cálculo são informadas nos eventos <strong>S-2500</strong> e <strong>S-2501</strong>.
+              </p>
+            </div>
+
+            <!-- 10. Transferência entre Empresas -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">10. Transferência (Grupo Econômico / Sucessão)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2299 + S-2200</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Não há pagamento de verbas rescisórias, pois o contrato continua sem interrupção.<br />
+                <strong>Procedimento:</strong> Na empresa de origem, encerrar no Domínio com motivo de transferência (eSocial motivos <strong>11, 12 ou 13</strong>). Na empresa de destino, enviar novo <strong>S-2200</strong> mantendo a data de admissão original e informando o CNPJ/matrícula anterior.
+              </p>
+            </div>
+
+            <!-- 11. Término de Estágio / Contribuinte / TSVE -->
+            <div class="rounded-xl border border-gray-200 p-4 bg-brand-cream/40">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h4 class="font-bold text-brand-dark text-sm">11. Término de Estágio ou Pró-Labore / TSVE</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-dark text-brand-goldLight">eSocial: S-2399</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">
+                <strong>Verbas devidas:</strong> Para estagiário, bolsa-auxílio proporcional + recesso remunerado proporcional (não gozado). Não há FGTS nem aviso prévio.<br />
+                <strong>Procedimento:</strong> No Domínio, encerrar o Termo de Compromisso de Estágio ou vínculo de sócio/contribuinte e transmitir o evento <strong>S-2399</strong> (prazo até o dia 15 do mês seguinte, ou 10 dias para diretor não empregado com FGTS — categoria 721).
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 09. Tabela de Prazos eSocial -->
+        <section id="prazos-esocial" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 scroll-mt-20">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Módulo 09 • Referência Rápida</span>
+            <span class="h-px flex-1 bg-brand-gold/30"></span>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-brand-dark mb-4">Prazos e Regras de Envio no eSocial (MOS S-1.3)</h2>
+          <div class="overflow-x-auto rounded-xl border border-gray-200">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-brand-dark text-brand-goldLight text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3 font-semibold whitespace-nowrap">Evento</th>
+                  <th class="px-4 py-3 font-semibold">Público / Situação</th>
+                  <th class="px-4 py-3 font-semibold">Prazo de Envio</th>
+                  <th class="px-4 py-3 font-semibold whitespace-nowrap">Pré-requisitos</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200 text-gray-700">
+                <tr class="hover:bg-gray-50">
+                  <td class="px-4 py-3 font-bold text-brand-dark whitespace-nowrap">S-2200</td>
+                  <td class="px-4 py-3">Empregados (regra geral CLT)</td>
+                  <td class="px-4 py-3">Até o dia imediatamente anterior ao início das atividades</td>
+                  <td class="px-4 py-3 whitespace-nowrap">S-1000, S-1005</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-4 py-3 font-bold text-brand-dark whitespace-nowrap">S-2200</td>
+                  <td class="px-4 py-3">Temporários (Lei nº 6.019/74)</td>
+                  <td class="px-4 py-3">Até 5 dias úteis após o início da prestação</td>
+                  <td class="px-4 py-3 whitespace-nowrap">S-1000, S-1005</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-4 py-3 font-bold text-brand-dark whitespace-nowrap">S-2300</td>
+                  <td class="px-4 py-3">Estagiários / Sem vínculo (TSVE)</td>
+                  <td class="px-4 py-3">Até o dia 15 do mês subsequente ao início</td>
+                  <td class="px-4 py-3 whitespace-nowrap">S-1000</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-4 py-3 font-bold text-brand-dark whitespace-nowrap">S-2220</td>
+                  <td class="px-4 py-3">SST — Monitoramento (ASO)</td>
+                  <td class="px-4 py-3">Até o dia 15 do mês subsequente ao da admissão</td>
+                  <td class="px-4 py-3 whitespace-nowrap">S-2190, S-2200 ou S-2300</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-4 py-3 font-bold text-brand-dark whitespace-nowrap">S-2240</td>
+                  <td class="px-4 py-3">SST — Condições Ambientais</td>
+                  <td class="px-4 py-3">Até o dia 15 do mês subsequente ao ingresso</td>
+                  <td class="px-4 py-3 whitespace-nowrap">S-2190, S-2200 ou S-2300</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-xs text-gray-500">
+            <strong>Regra de retificação:</strong> Caso algum dado do S-2200 ou S-2300 seja enviado com erro, corrija por retificação do próprio evento — nunca utilize o S-2205 para corrigir erro de admissão.
+          </p>
+        </section>
+
+        <!-- 10. Checklist Interativo de Admissão -->
+        <section id="checklist" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 scroll-mt-20">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Módulo 10 • Ferramenta Prática</span>
+              <h2 class="font-serif text-2xl font-bold text-brand-dark mt-1">Checklist Interativo de Admissão</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="progress-text" class="text-sm font-bold text-brand-dark">0% concluído</span>
+              <button type="button" id="reset-checklist" class="no-print text-xs px-3 py-1.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 transition">
+                Limpar
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6 overflow-hidden">
+            <div id="progress-bar" class="bg-brand-gold h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div class="space-y-2.5" id="checklist-items">
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Identificação Pessoal:</strong> Conferir Nome, CPF, Nascimento, Estado Civil e Escolaridade duas vezes.</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Dados de Dependentes:</strong> Informar CPF completo para salário-família e dedução de IRRF.</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Dados Contratuais e Sindicais:</strong> Validar cargo, salário (mínimo 2027: R$ 1.743,00), jornada e CCT.</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>ASO Admissional:</strong> Conferir exame médico clínico/complementares (fonte para o S-2220).</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Condições Ambientais (SST):</strong> Verificar PGR, EPC/EPI ou ausência de risco para o S-2240.</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Contrato de Experiência:</strong> Emitir em Relatórios &gt; Admissão e colher assinatura antes do início.</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Ficha de Registro:</strong> Emitir após gravar o cadastro sem inconsistências.</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Declaração/Renúncia de VT:</strong> Formalizar a solicitação ou dispensa do Vale-Transporte.</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Demais Termos Admissionais:</strong> Emitir Termo LGPD, Acordo de Compensação de Horas, Autorização para Desconto de Contribuição Sindical e Declaração de Encargos de Família.</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Salário-Família (se dentro do teto):</strong> Incluir Termo de Responsabilidade e Ficha de Salário-Família.</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Validação no eSocial:</strong> Confirmar status <strong>Validado</strong> em Controle &gt; eSocial.</span>
+            </label>
+            <label class="check-item flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:bg-brand-cream/40 cursor-pointer transition">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C5A059] shrink-0" />
+              <span class="text-sm text-gray-700"><strong>Prontuário Digital:</strong> Salvar toda a documentação conferida e assinada na pasta do cliente.</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="text-center text-xs text-gray-500 py-4 border-t border-gray-200">
+          <p class="font-semibold text-brand-dark">Lacerda &amp; Lacerda Contadores — Soluções Corporativas</p>
+          <p class="mt-1">Material de Treinamento Interno • Departamento Pessoal (Sistema Domínio &amp; eSocial MOS S-1.3)</p>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Menu Mobile
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('mobile-overlay');
+    const toggleBtn = document.getElementById('menu-toggle');
+
+    function openMenu() {
+      sidebar.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+    }
+    function closeMenu() {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    }
+
+    if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+    if (overlay) overlay.addEventListener('click', closeMenu);
+
+    document.querySelectorAll('#sidebar a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 1024) closeMenu();
+      });
+    });
+
+    // Destaque da seção ativa no menu
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+
+    sections.forEach(sec => observer.observe(sec));
+
+    // Checklist Interativo: Intensivo 1ª Semana (com localStorage)
+    const intensivoBoxes = document.querySelectorAll('#intensivo-container input[type="checkbox"]');
+    const intensivoBar = document.getElementById('intensivo-bar');
+    const intensivoLabel = document.getElementById('intensivo-label');
+    const resetIntensivoBtn = document.getElementById('reset-intensivo');
+
+    function updateIntensivo() {
+      const total = intensivoBoxes.length;
+      let checked = 0;
+      const state = {};
+      intensivoBoxes.forEach(cb => {
+        if (cb.checked) checked++;
+        state[cb.id] = cb.checked;
+      });
+      const pct = Math.round((checked / total) * 100);
+      intensivoBar.style.width = pct + '%';
+      intensivoLabel.textContent = `${pct}% (${checked}/${total} tarefas)`;
+      try { localStorage.setItem('lacerda_dp_intensivo_s1', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadIntensivo() {
+      try {
+        const saved = localStorage.getItem('lacerda_dp_intensivo_s1');
+        if (saved) {
+          const state = JSON.parse(saved);
+          intensivoBoxes.forEach(cb => {
+            if (state[cb.id]) cb.checked = true;
+          });
+        }
+      } catch (e) {}
+      updateIntensivo();
+    }
+
+    intensivoBoxes.forEach(cb => cb.addEventListener('change', updateIntensivo));
+    if (resetIntensivoBtn) {
+      resetIntensivoBtn.addEventListener('click', () => {
+        if (confirm('Deseja desmarcar todas as tarefas do Intensivo da 1ª Semana?')) {
+          intensivoBoxes.forEach(cb => cb.checked = false);
+          updateIntensivo();
+        }
+      });
+    }
+    loadIntensivo();
+
+    // Checklist Interativo: Admissão
+    const checkboxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+    const resetBtn = document.getElementById('reset-checklist');
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = Array.from(checkboxes).filter(c => c.checked).length;
+      const pct = Math.round((checked / total) * 100);
+      progressBar.style.width = pct + '%';
+      progressText.textContent = pct + '% concluído';
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        checkboxes.forEach(cb => cb.checked = false);
+        updateProgress();
+      });
+    }
+  </script>
+</body>
+</html>
